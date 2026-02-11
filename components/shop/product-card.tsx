@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Product } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/lib/store'
+import { formatCurrency } from '@/lib/utils'
 import { ShoppingCart } from 'lucide-react'
 
 export function ProductCard({ product }: { product: Product }) {
@@ -49,7 +50,7 @@ export function ProductCard({ product }: { product: Product }) {
                     </p>
                 </div>
                 <div className="mt-4 flex items-center justify-between">
-                    <span className="text-lg font-bold">{product.price.toFixed(2)}€</span>
+                    <span className="text-lg font-bold">{formatCurrency(product.price)}</span>
                     <Button size="sm" onClick={handleAddToCart}>
                         <ShoppingCart className="mr-2 h-4 w-4" />
                         Añadir

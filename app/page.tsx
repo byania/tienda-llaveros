@@ -11,16 +11,16 @@ export default function Home() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1618401479427-c8ef9465fbe1?q=80&w=2643&auto=format&fit=crop')"
+            backgroundImage: "url('/hero-keychain.png')"
           }}
         />
 
         <div className="container relative z-20 flex h-full flex-col justify-center gap-4">
           <div className="max-w-2xl">
-            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl drop-shadow-lg">
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl drop-shadow-lg text-balance">
               Llaveros Únicos <br /> para Gente Única
             </h1>
-            <p className="mt-4 max-w-xl text-lg text-zinc-100 drop-shadow-md">
+            <p className="mt-4 max-w-xl text-lg text-zinc-100 drop-shadow-md text-pretty">
               Descubre nuestra colección exclusiva de llaveros y colgantes artesanales.
               Diseños que cuentan tu historia.
             </p>

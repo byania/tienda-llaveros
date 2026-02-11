@@ -1,6 +1,7 @@
 'use client'
 
 import { useCartStore } from '@/lib/store'
+import { formatCurrency } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -66,8 +67,8 @@ export default function CheckoutPage() {
                                     <p className="text-sm text-muted-foreground">Cantidad: {item.quantity}</p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="font-medium">{(item.price * item.quantity).toFixed(2)}€</p>
-                                    <p className="text-xs text-muted-foreground">{item.price}€ / ud</p>
+                                    <p className="font-medium">{formatCurrency(item.price * item.quantity)}</p>
+                                    <p className="text-xs text-muted-foreground">{formatCurrency(item.price)} / ud</p>
                                 </div>
                             </div>
                         ))}
@@ -80,7 +81,7 @@ export default function CheckoutPage() {
                         <h2 className="text-lg font-semibold mb-4">Total</h2>
                         <div className="flex justify-between mb-2">
                             <span className="text-muted-foreground">Subtotal</span>
-                            <span>{total.toFixed(2)}€</span>
+                            <span>{formatCurrency(total)}</span>
                         </div>
                         <div className="flex justify-between mb-4">
                             <span className="text-muted-foreground">Envío</span>
@@ -89,7 +90,7 @@ export default function CheckoutPage() {
                         <div className="border-t pt-4 mb-6">
                             <div className="flex justify-between font-bold text-lg">
                                 <span>Total</span>
-                                <span>{total.toFixed(2)}€</span>
+                                <span>{formatCurrency(total)}</span>
                             </div>
                         </div>
 

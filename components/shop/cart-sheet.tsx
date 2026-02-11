@@ -1,6 +1,7 @@
 'use client'
 
 import { useCartStore } from '@/lib/store'
+import { formatCurrency } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import Image from 'next/image'
@@ -53,7 +54,7 @@ export function CartSheet() {
                                     <div className="flex justify-between">
                                         <h3 className="text-sm font-medium">{item.name}</h3>
                                         <p className="text-sm font-medium">
-                                            {(item.price * item.quantity).toFixed(2)}€
+                                            {formatCurrency(item.price * item.quantity)}
                                         </p>
                                     </div>
                                     <div className="flex items-center justify-between text-sm">
@@ -63,6 +64,7 @@ export function CartSheet() {
                                                 size="icon"
                                                 className="h-6 w-6"
                                                 onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
+                                                aria-label={`Disminuir cantidad de ${item.name}`}
                                             >
                                                 <Minus className="h-3 w-3" />
                                             </Button>
@@ -72,6 +74,7 @@ export function CartSheet() {
                                                 size="icon"
                                                 className="h-6 w-6"
                                                 onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                                aria-label={`Aumentar cantidad de ${item.name}`}
                                             >
                                                 <Plus className="h-3 w-3" />
                                             </Button>
@@ -81,6 +84,7 @@ export function CartSheet() {
                                             size="icon"
                                             className="h-6 w-6 text-muted-foreground hover:text-destructive"
                                             onClick={() => removeItem(item.id)}
+                                            aria-label={`Eliminar ${item.name} del carrito`}
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
@@ -95,7 +99,7 @@ export function CartSheet() {
                 <div className="border-t pt-4">
                     <div className="flex justify-between py-2 text-base font-medium">
                         <p>Total</p>
-                        <p>{total.toFixed(2)}€</p>
+                        <p>{formatCurrency(total)}</p>
                     </div>
                     <p className="mt-0.5 text-xs text-muted-foreground">
                         Envío e impuestos calculados en el checkout.

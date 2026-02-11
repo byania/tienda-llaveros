@@ -2,7 +2,8 @@ import { products } from '@/lib/placeholder-data'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
-import { AddToCartButton } from '@/components/shop/add-to-cart-button' // Extract functionality
+import { AddToCartButton } from '@/components/shop/add-to-cart-button'
+import { formatCurrency } from '@/lib/utils'
 import { Check } from 'lucide-react'
 
 // Since AddToCartButton needs client interaction, we'll create a small client component for it,
@@ -57,8 +58,8 @@ export default async function ProductPage(props: { params: Promise<{ slug: strin
                 {/* Details */}
                 <div className="flex flex-col justify-center">
                     <div className="mb-6">
-                        <h1 className="text-3xl font-bold tracking-tight">{product.name}</h1>
-                        <p className="mt-2 text-2xl font-semibold">{product.price.toFixed(2)}€</p>
+                        <h1 className="text-3xl font-bold tracking-tight text-balance">{product.name}</h1>
+                        <p className="mt-2 text-2xl font-semibold">{formatCurrency(product.price)}</p>
                     </div>
 
                     <div className="mb-6">

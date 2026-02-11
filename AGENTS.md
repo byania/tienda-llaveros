@@ -22,6 +22,7 @@ Modern E-commerce store for keychains and pendants ("Llaveros y Colgantes").
 1.  **Mock Mode**: To facilitate development without sharing secrets, the checkout API mocks a successful response if `STRIPE_SECRET_KEY` is missing or contains "dummy".
 2.  **Client-Side Cart**: Cart state is 100% client-side with local storage persistence to avoid complex server state sync for now.
 3.  **Component Library**: Using Shadcn/UI for consistent, accessible components.
+4.  **Skills**: We use `web-design-guidelines` for UI review and `vercel-react-best-practices` for performance.
 
 ## Known Issues/Todos
 - [ ] Connect to real Supabase database.
